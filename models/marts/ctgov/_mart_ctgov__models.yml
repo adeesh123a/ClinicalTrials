@@ -1,0 +1,48 @@
+version: 2
+
+models:
+
+  - name: mart_ctgov__sponsor_class
+    description: >
+      Aggregated ClinicalTrials.gov trial metrics by lead sponsor class.
+      The model identifies the number of trials that ended early,
+      the total number of closed trials, and the proportion of
+      closed trials that ended early.
+
+    config:
+      contract:
+        enforced: true
+
+    columns:
+
+      - name: sponsor_class
+        description: >
+          Classification of the lead sponsor of the clinical trial,
+          as provided by ClinicalTrials.gov.
+        tests:
+          - not_null
+
+      - name: early_stopped_trials
+        description: >
+          Number of trials with a latest overall status of
+          TERMINATED, WITHDRAWN, or SUSPENDED.
+
+        tests:
+          - not_null
+
+      - name: closed_trials
+        description: >
+          Number of trials with a latest overall status of
+          COMPLETED, TERMINATED, WITHDRAWN, or SUSPENDED.
+
+        tests:
+          - not_null
+
+      - name: early_stop_rate
+        description: >
+          Proportion of closed trials that ended early.
+          Calculated as early_stopped_trials divided by closed_trials.
+          The value ranges from 0 to 1.
+
+        tests:
+          - not_null

@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: stg_ctgov__studies
+    description: >
+      Staging model for ClinicalTrials.gov studies. Extracts and standardizes
+      key study attributes from the raw JSON landing table. The raw JSON
+      payload is preserved in the source table for traceability and future use.
+
+    config:
+      persist_docs:
+        relation: true
+        columns: true
+
+    columns:
+      - name: nct_id
+        description: >
+          Unique ClinicalTrials.gov identifier for the study.
+
+        data_tests:
+          - not_null
+          - unique
+
+      - name: latest_overall_status
+        description: >
+          Current overall recruitment/status classification of the clinical trial,
+          such as COMPLETED, RECRUITING, TERMINATED, WITHDRAWN, or SUSPENDED.
+
+        data_tests:
+          - not_null
+
+      - name: sponsor_class
+        description: >
+          Classification of the lead sponsor, such as INDUSTRY, NIH, FED,
+          INDIV, NETWORK, or OTHER.
+
+        data_tests:
+          - not_null
+
+      - name: sponsor_name
+        description: >
+          Name of the lead sponsor for the clinical trial.
+
+      - name: phase
+        description: >
+          Clinical trial phase. This staging model contains Phase 2 and Phase 3
+          interventional studies based on the API extraction filter.
+
+        data_tests:
+          - not_null
+
+      - name: first_submitted_date
+        description: >
+          Date on which the study was first submitted to ClinicalTrials.gov.
+
+        data_tests:
+          - not_null
+
+      - name: ingested_at
+        description: >
+          UTC timestamp indicating when the study record was loaded into the
+          raw landing table.
