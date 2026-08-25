@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+
+  - name: ctgov
+    description: >
+      Raw ClinicalTrials.gov v2 API data.
+
+    database: TEST_DB
+    schema: TEST_RAW
+
+    tables:
+
+      - name: raw_ctgov__studies
+        description: >
+          Raw JSON study records retrieved from the ClinicalTrials.gov
+          v2 API.
+
+        columns:
+
+          - name: NCT_ID
+            description: >
+              Unique ClinicalTrials.gov identifier for the study.
+
+          - name: RAW_JSON
+            description: >
+              Complete JSON payload returned by the ClinicalTrials.gov API.
+
+          - name: INGESTED_AT
+            description: >
+              Timestamp when the study record was ingested into Snowflake.
